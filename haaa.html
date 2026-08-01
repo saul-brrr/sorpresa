@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorpresa especial</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: darkred;
+      background: #ffb6c1; /* Rosa fijo */
+    }
+
+    h1 { margin-top: 40px; font-size: 120px; color: red; text-shadow: 4px 4px white; }
+    p, #mensaje { font-size: 80px; }
+    button {
+      background: white; border: 4px solid red;
+      font-size: 80px; padding: 40px 80px;
+      border-radius: 20px; cursor: pointer;
+      position: relative;
+    }
+    button:hover { background: red; color: white; }
+    #mensaje { margin-top: 40px; font-weight: bold; min-height: 80px; transition: opacity 2s ease; }
+    .latido { animation: latir 1s infinite; }
+    @keyframes latir { 0%{transform:scale(1);}50%{transform:scale(1.2);}100%{transform:scale(1);} }
+
+    /* Corazones flotando */
+    .corazon { position:absolute; bottom:-20px; font-size:80px; color:red; animation: subir 6s linear infinite; }
+    @keyframes subir { 0%{transform:translateY(0);opacity:.8;}100%{transform:translateY(-100vh);opacity:0;} }
+
+    /* Pétalos cayendo */
+    .petalo { position:absolute; top:-20px; font-size:70px; color:#ff4d6d; animation: caer 8s linear infinite; }
+    @keyframes caer { 0%{transform:translateY(0);}100%{transform:translateY(100vh);opacity:0;} }
+
+    /* Luciérnagas doradas */
+    .luciernaga {
+      position:absolute;width:20px;height:20px;background:gold;border-radius:50%;
+      box-shadow:0 0 30px gold;animation: flotar 10s linear infinite;
+    }
+    @keyframes flotar {
+      0%{transform:translateY(0);opacity:.8;}
+      50%{transform:translateY(-50vh);opacity:1;}
+      100%{transform:translateY(-100vh);opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Hola Corazoncito de melón 💖</h1>
+  <p>Tengo una sorpresa para ti... Da clic 👇</p>
+  <button id="boton" onclick="moverBoton()">Haz clic aquí</button>
+  <div id="mensaje"></div>
+  <div id="opciones"></div>
+
+  <!-- Música romántica -->
+  <audio id="musica" loop>
+    <source src="catorce.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const frases = ["Mejor que sea aquí 😏","No, espera... aquí está mejor 😜","Ups, ahora aquí 🤭","Bueno, ya basta de jugar..."];
+    const textoRomantico = "Quiero que sepas que te convertiste en la persona más especial que pude conocer. 🌹💕";
+    const parte1 = "Por eso quería decirte Hannita💕...";
+    const parte2 = "¿Puedo ser tu novio? ❤️";
+    let paso = 0;
+
+    function moverBoton(){
+      const boton=document.getElementById("boton");
+      const mensaje=document.getElementById("mensaje");
+      if(paso<frases.length){
+        mensaje.innerHTML=frases[paso];
+        boton.style.position="absolute";
+        boton.style.left=Math.random()*(window.innerWidth-200)+"px";
+        boton.style.top=Math.random()*(window.innerHeight-200)+"px";
+        paso++;
+      }else{
+        boton.style.display="none";
+        escribirTexto(textoRomantico,()=>{mostrarFinal();});
+      }
+    }
+
+    function escribirTexto(texto,callback){
+      let i=0;const mensaje=document.getElementById("mensaje");
+      mensaje.innerHTML="";
+      function escribir(){
+        if(i<texto.length){
+          mensaje.innerHTML+=texto.charAt(i);
+          i++;setTimeout(escribir,100);
+        }else{if(callback)callback();}
+      }escribir();
+    }
+
+    function mostrarFinal(){
+      const mensaje=document.getElementById("mensaje");
+      mensaje.innerHTML=`<div>${parte1}</div>`;
+      setTimeout(()=>{
+        mensaje.innerHTML+=`<div class="latido">${parte2}</div>`;
+        document.getElementById("musica").play();
+        mostrarOpciones();
+      },2000);
+    }
+
+    function mostrarOpciones(){
+      const opciones=document.getElementById("opciones");
+      opciones.innerHTML=`<button onclick="respuestaSi()">Sí 💕</button>
+                          <button id="noBtn" onclick="respuestaNo()">No 😅</button>`;
+      const noBtn=document.getElementById("noBtn");let size=60;
+      noBtn.addEventListener("mouseover",()=>{
+        noBtn.style.position="absolute";
+        noBtn.style.left=Math.random()*(window.innerWidth-200)+"px";
+        noBtn.style.top=Math.random()*(window.innerHeight-200)+"px";
+        if(size>30){size-=5;noBtn.style.fontSize=size+"px";}
+      });
+    }
+
+    function respuestaSi(){
+      document.getElementById("mensaje").innerHTML="¡Sabía que dirías que sí! 🎉💕 Me haces la persona más feliz 💖";
+      lanzarConfetti();
+    }
+    function respuestaNo(){
+      document.getElementById("mensaje").innerHTML="¡Ups, este botón estaba roto! 🤭 Mejor dale al Sí 💕";
+    }
+
+    function lanzarConfetti(){
+      for(let i=0;i<100;i++){
+        const confetti=document.createElement("div");
+        confetti.style.position="absolute";
+        confetti.style.width="20px";confetti.style.height="20px";
+        confetti.style.background=["red","pink","purple"][Math.floor(Math.random()*3)];
+        confetti.style.left=Math.random()*window.innerWidth+"px";
+        confetti.style.top=Math.random()*window.innerHeight+"px";
+        confetti.style.animation="caer 3s linear infinite";
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(),3000);
+      }
+    }
+
+    // corazones flotando
+    setInterval(()=>{
+      const c=document.createElement("div");
+      c.className="corazon";c.innerHTML="❤️";
+      c.style.left=Math.random()*window.innerWidth+"px";
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),6000);
+    },800);
+
+    // pétalos cayendo
+    setInterval(()=>{
+      const p=document.createElement("div");
+      p.className="petalo";p.innerHTML="🌹";
+      p.style.left=Math.random()*window.innerWidth+"px";
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),8000);
+    },1200);
+
+    // luciérnagas doradas
+    setInterval(()=>{
+      const l=document.createElement("div");
+      l.className="luciernaga";
+      l.style.left=Math.random()*window.innerWidth+"px";
+      l.style.top=window.innerHeight+"px";
+      document.body.appendChild(l);
+      setTimeout(()=>l.remove(),10000);
+    },1500);
+  </script>
+</body>
+</html>
